@@ -1,0 +1,14 @@
+{
+  "name": "kai-agent-skills",
+  "description": "Khairul's personal Claude Code plugins — multi-agent workflow roles and related tooling.",
+  "owner": {
+    "name": "Khairul Ashraff"
+  },
+  "plugins": [
+    {
+      "name": "agent-workflow",
+      "source": "./agent-workflow",
+      "description": "Multi-agent project workflow roles: PM/Coordinator, Task Worker (code), and Code Reviewer, plus shared agent conventions."
+    }
+  ]
+}
