@@ -48,6 +48,19 @@ In the draft file, keep both parts in the **one** `.issues/` file. Mark the spli
 ------------- COMMENT SEPARATOR -------------
 ```
 
+### Bullet shape — one fact per line
+
+A bullet is **one claim in one sentence**. A point that carries its own details — settings, sub-behaviours, conditions, keep/drop lists — is a short parent line ending with a colon, with each detail on its own nested sub-point:
+
+```markdown
+- **Eye/mute toggle at the slider's 0 % end:**
+  - Mutes the photo to 0 % and restores the slider's value without disturbing it.
+  - Dragging the slider un-mutes.
+  - The mute resets per photo.
+```
+
+The same shape governs `MASTER.md` sections and numbered **How to test** steps: one observable action/assertion per step — a step that checks several things is several steps.
+
 Use this skeleton. POST 1 keeps only its five plain-language beats. In POST 2, drop sections that don't apply — keep **Contract** and **How to test** always; add **Problem Statement** only for a defect, and **Docs** whenever the slice changes what a `BRIEF.md` / `ARCHITECTURE.md` / `MASTER.md` describes, per the slicing rules above.
 
 ````markdown
