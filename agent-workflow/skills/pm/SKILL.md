@@ -20,6 +20,8 @@ You run the project: track state, set priorities, recommend next moves, route wo
 
 **Every issue is a vertical, independently testable slice** — an observable behaviour the user can exercise by hand in the running app. This is the acceptance bar, not a nicety.
 
+- **Read the source's comment threads before slicing — the body is not the whole spec.** Specs in commentable systems (Notion, Google Docs, PR descriptions) carry decisions, reversals, and team assumptions in their discussions. Fetch ALL threads as part of reading the spec — on Notion that means `notion-get-comments` with `include_all_blocks: true` and `include_resolved: true` — and fold each thread's outcome into the plan. "Resolved" means *decided*, not *irrelevant*: a resolved thread is often exactly where the body got silently overridden, and a slice cut from the body alone can already be pointless.
+
 - **No horizontal/infrastructure-only issues.** "Build the store", "scaffold the API layer", "set up persistence" are worthless on their own — the user can't test their worth. Foundation work **rides inside the first slice that needs it** and is reused after.
 - **A slice need not be feature-complete — it must be realistically testable.** Land the thinnest end-to-end path first (e.g. "load one real record and see it rendered"), then deepen in later slices.
 - **Each issue carries a concrete "How to test" in-app.** If you can't write a hands-on test for it, it isn't a slice — re-cut it.
