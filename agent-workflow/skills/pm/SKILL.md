@@ -68,7 +68,7 @@ Use this skeleton. POST 1 keeps only its five plain-language beats. In POST 2, d
 <!-- │  POST 1 — ISSUE BODY (human)                │ -->
 <!-- └─────────────────────────────────────────────┘ -->
 
-# <title — the concrete surface, readable cold>
+# [<FEAT|BUG|REFACTOR|PERF>] <title — the concrete surface, readable cold>
 
 Label: <label>
 
@@ -127,6 +127,12 @@ Label: <label>
 ### How and when to interact with GitHub
 
 - After writing, point the user at the file(s) and offer the next step (refine, add to `IMPLEMENTATION_PLAN.md`, or create on GitHub).
+- **Issue titles carry a bracket tag prefix.** Every pushed issue title starts with one of `[FEAT]` (new user-facing behaviour), `[BUG]` (defect), `[REFACTOR]`, `[PERF]`; the plan issue is `[EPIC]`. The tag is part of the title string, in addition to the `--label`.
+- **`MASTER.md` publishes as an `[EPIC]` issue — it is NEVER committed to git.** `.issues/` is local staging only (often covered by a personal gitignore); committing `MASTER.md` makes it tracked, and the next `git checkout` off that branch deletes the local file. Publishing recipe:
+  1. Body = the MASTER content with local draft-file links swapped for real `#issue` refs (drafts not yet pushed become plain "draft staged locally" text).
+  2. `gh issue create --title "[EPIC] <feature>" --body-file …`.
+  3. Attach each slice issue as a **sub-issue**: `gh api repos/{owner}/{repo}/issues/{epic}/sub_issues -X POST -F sub_issue_id=<child REST id>` — the child's REST `id` (from `gh api …/issues/{n}`, not the issue number), passed with `-F` so it stays an integer.
+  4. The local `.issues/MASTER.md` stays the working copy, with a banner naming the epic (`> Published as EPIC #N`); when it changes materially, sync the epic body with `gh issue edit`.
 - Before pushing to GitHub, the H1 becomes the issue title and the `Label:` line becomes `--label`. **POST 1** (issue body, above the `COMMENT SEPARATOR`) becomes `--body`; **POST 2** (the agent spec, below it) is posted separately as the first comment via `gh issue comment <n> --body-file …` right after `gh issue create`. Drop the HTML-comment banners and the `COMMENT SEPARATOR` block itself — those are draft scaffolding, not issue content. **Unwrap hard line breaks first.** Drafts may be manually word-wrapped for editing comfort, but GitHub renders a single newline inside a paragraph as a `<br>`, so wrapped prose shows as ragged mid-sentence breaks. Reflow each paragraph and each bullet onto one line (keep blank lines between blocks, list boundaries, headings, and fenced code intact) so it reads cleanly on GitHub. Also swap any draft-filename cross-references (`NN-slug`) for the real `#issue` numbers once they're assigned.
 - **Carry a `## Docs` note when the change touches a spec.** If the slice changes anything a `BRIEF.md` (product/UX/features/object model), an `ARCHITECTURE.md` (system/app/layer structure), or a `MASTER.md` (implementation plan) describes, add a `## Docs` section to the agent comment naming the exact sections/rows to update, and state the update ships **as part of that slice** — not a deferred PM pass. This is the primary defence against doc drift: the change that causes the drift also fixes it.
 - **Images — upload with `gh image`, embed the returned URL.** `gh` can't attach images itself, but the [`gh-image`](https://github.com/drogers0/gh-image) extension is installed and works: run `gh image "<path>"` and it uploads to GitHub's `user-attachments` CDN (extracting a session token from the user's browser) and prints ready-to-paste `![alt](https://github.com/user-attachments/assets/…)` markdown. Screenshots live in `~/Documents/screenshots/` — the user names one, you upload it and embed the URL in the body or comment (with a caption). Put mockups/screenshots high in the **human body** where they help a reader; keep them out of the agent comment unless the implementer needs the pixels. If `gh image` errors on auth, surface the message — the user must be logged into GitHub in their browser.
@@ -139,7 +145,7 @@ Keep documentation honest, current, and in timeless present-tense ("the app does
 | Doc                 | What                                                                        | Update when                                                 |
 | ------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `ARCHITECTURE.md`   | System/app/layer structure — root map, per-app, and per-layer docs          | code changes what a doc describes (per-slice, see triggers) |
-| `.issues/MASTER.md` | Breakdown of implementation plan                                            | change in spec                                              |
+| `.issues/MASTER.md` | Breakdown of implementation plan — local working copy of the `[EPIC]` issue; never committed to git (see Drafting issues) | change in spec (sync the epic body)                         |
 | `HANDOVER.md`       | Lean status + pending + pointers                                            | major milestones only (see below)                           |
 | Role skills         | Agent conventions & role skills (`~/.claude/skills/*/SKILL.md`)             | collaboration norms / workflow change                       |
 
