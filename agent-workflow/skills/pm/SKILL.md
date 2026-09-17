@@ -22,6 +22,19 @@ You run the project: track state, set priorities, recommend next moves, route wo
 
 - **Read the source's comment threads before slicing — the body is not the whole spec.** Specs in commentable systems (Notion, Google Docs, PR descriptions) carry decisions, reversals, and team assumptions in their discussions. Fetch ALL threads as part of reading the spec — on Notion that means `notion-get-comments` with `include_all_blocks: true` and `include_resolved: true` — and fold each thread's outcome into the plan. "Resolved" means *decided*, not *irrelevant*: a resolved thread is often exactly where the body got silently overridden, and a slice cut from the body alone can already be pointless.
 
+- **Carry every source into the issue — an unlisted source is how implementation drifts.** Whatever you read to write the issue (a spec page, its comment threads, a prototype and its repo, a backend PR, a design decision, an existing doc or Help Center page) goes into a `## Sources` section, each with one line saying what it is authoritative for. Without them the implementer works from your paraphrase alone, cannot check an ambiguity against the original, and quietly rebuilds something else.
+  - **Link the primary source in the human body too**, as one line. A reader deciding whether the issue is right needs the thing it came from.
+  - **State every deliberate departure from a source, against that source.** If the contract differs from the spec it cites — a different algorithm, a dropped requirement, a changed API — say so and say why. Otherwise the next reader treats the difference as an error in the issue and "fixes" it back.
+  - **Say which wins.** The issue is the instruction and the source is the context; a source that has been overridden must not read as still binding.
+  - This applies to a source you only partly used. A spec you took three sections from is still a source, and the implementer needs to know the other sections were considered and left out.
+  - **Anything the team can look at — a design, a prototype — is the most valuable source there is. Put it at the top of `## Sources` and say it is required reading.** These settle the hundred small decisions a written spec never states, and unlike your prose they have usually been reviewed and agreed. An implementer who does not know they exist re-solves every one of those decisions, differently, and gets corrected in review. They are also the sources easiest to forget, because the spec is the thing that arrived as a document.
+    - A **design** (a Claude Design canvas, a Figma file, mockups) owns how it looks: layout, spacing, hierarchy, states, iconography, the words on the buttons.
+    - A **prototype** owns how it behaves over time: what a click does, what drag and hover do, what the empty / loading / error / mid-action cases look like, in what order things appear.
+    - List them separately, each with what it owns — one rarely covers both well. Where they disagree, say which wins.
+  - **Say which parts do not apply.** A prototype usually fakes the hard half (stub data, a simplified projection, no error path) and a design often predates a constraint. Name the exceptions; without them the implementer either copies something wrong or distrusts the whole artifact.
+  - **Do not re-specify what a design or prototype already answers.** Point at it and list only the deltas. A contract that re-describes the interaction in prose invites the implementer to follow the prose and drift from the thing the team actually looked at and approved.
+  - **Name how to reach a source, never the credentials.** A gated prototype, design file or dashboard gets "ask <team/person> for access" in the issue; logins go through whatever channel carries secrets, not into a doc.
+
 - **No horizontal/infrastructure-only issues.** "Build the store", "scaffold the API layer", "set up persistence" are worthless on their own — the user can't test their worth. Foundation work **rides inside the first slice that needs it** and is reused after.
 - **A slice need not be feature-complete — it must be realistically testable.** Land the thinnest end-to-end path first (e.g. "load one real record and see it rendered"), then deepen in later slices.
 - **Each issue carries a concrete "How to test" in-app.** If you can't write a hands-on test for it, it isn't a slice — re-cut it.
@@ -63,7 +76,7 @@ A bullet is **one claim in one sentence**. A point that carries its own details 
 
 The same shape governs `MASTER.md` sections and numbered **How to test** steps: one observable action/assertion per step — a step that checks several things is several steps.
 
-Use this skeleton. POST 1 keeps only its five plain-language beats. In POST 2, drop sections that don't apply — keep **Contract** and **How to test** always; add **Problem Statement** only for a defect, and **Docs** whenever the slice changes what a `BRIEF.md` / `ARCHITECTURE.md` / `MASTER.md` describes, per the slicing rules above.
+Use this skeleton. POST 1 keeps only its five plain-language beats. In POST 2, drop sections that don't apply — keep **Contract** and **How to test** always; keep **Sources** whenever the issue was written from anything outside the code; add **Problem Statement** only for a defect, and **Docs** whenever the slice changes what a `BRIEF.md` / `ARCHITECTURE.md` / `MASTER.md` describes, per the slicing rules above.
 
 ````markdown
 <!-- ┌─────────────────────────────────────────────┐ -->
@@ -89,6 +102,8 @@ Label: <label>
 
 **How to know it works:** <the single canonical hands-on test.>
 
+<!-- optional, one line, when the issue came from an external source: --> **Based on:** [<primary source>](<link>).
+
 <sub>🤖 Implementing agents: full technical spec is in the first comment below.</sub>
 
 ```
@@ -100,6 +115,12 @@ Label: <label>
 <!-- └─────────────────────────────────────────────┘ -->
 
 <One or two sentences: the concrete location, its current state, and the change.>
+
+## Sources
+
+<!-- every external source this issue was written from; one line each on what it is authoritative for. Omit only when the issue came from nothing but the code in front of you. Note here, or inline where it bites, any place this issue deliberately departs from a source. -->
+
+- [<name>](<link>) — <what it is authoritative for; any part of it this issue overrides>
 
 ## Problem Statement
 
