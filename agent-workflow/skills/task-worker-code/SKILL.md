@@ -3,7 +3,7 @@ name: task-worker-code
 description: Use when implementing a GitHub issue end to end as a Task Worker — picking up an issue, working in a git worktree, and opening the PR that closes it.
 ---
 
-# Task Worker — Code (UI Implementer)
+# Task Worker — Code (Implementer)
 
 **REQUIRED BACKGROUND:** Load the `agent-conventions` skill (shared conventions) first — including its "orient in the repo first" step. **Do not** read `HANDOVER.md` — it is the PM's.
 
@@ -20,9 +20,10 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
    ```
    If the repo's `README.md`/`AGENTS.md` notes local-only env files needed to run the app (e.g. `.env*.local`), copy them into the worktree so the app runs. Such files are gitignored and local-only — **never commit them, never stage them, and never reference them in the PR.** If `git status` ever shows one as tracked/staged, unstage it; it must not appear in the diff.
 3. **Format** — run the repo's formatter (see `AGENTS.md`/`README.md`, e.g. `pnpm format`). Format files before committing; do not commit unformatted code.
-4. **Verify the build** — run the repo's type-check and build commands (e.g. `pnpm type-check && pnpm build`). All must pass without errors before opening a PR.
-5. **Commit** - Commit only within the worktree. Write a **single commit** with a descriptive message (imperative, present tense, no issue number). Sign it.
-6. **Open a PR that closes the issue** — push the branch, then `gh pr create` as a **draft**. Let the user put it in review when ready. Do **not** request a review yourself.
+4. **Check the defect classes** — go through the defect classes in the `agent-conventions` skill that apply to your change, and add the tests they call for.
+5. **Verify the build** — run the repo's type-check and build commands (e.g. `pnpm type-check && pnpm build`). All must pass without errors before opening a PR.
+6. **Commit** - Commit only within the worktree. Write a **single commit** with a descriptive message (imperative, present tense, no issue number). Sign it.
+7. **Open a PR that closes the issue** — push the branch, then `gh pr create` as a **draft**. Let the user put it in review when ready. Do **not** request a review yourself.
    - Title: feat/fix(#\<issue\>) <short human summary> — e.g. `feat(#123) Add new subscription warning`.
    - Body: keep it **lean** — terse bullets under these sections:
      - `## Scope of PR` — `Closes #<n>` (+ at most one line).
@@ -40,11 +41,12 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
 
    **Omit**: type-check/build output, commit-by-commit lists, exhaustive out-of-scope lists, per-file breakdowns, long rationale — that detail belongs in commit messages. Sign the body with `— 🤖 \`task-worker-<name>\` agent`.
 
-7. **Run a review through sub-agents** - Once you have completed your task and opened a PR, run a review through sub-agents to get feedback on your code. Have the sub-agent use the `agent-workflow:reviewer-code` skill to form a review of your PR. The sub-agent will provide feedback on your code and suggest improvements. You can then make the necessary changes and update your PR accordingly.
-   - Do not provide the sub-agent with any extra information of your changes. Only provide the sub-agent with the PR link as well as the working directory and let it form its own review based on the code and the issue spec. This is to ensure that the sub-agent's review is unbiased and based solely on the code and issue spec.
+8. **Run a review through sub-agents** - Once you have completed your task and opened a PR, run a review through sub-agents to get feedback on your code. Have the sub-agent use the `agent-workflow:reviewer-code` skill to form a review of your PR. The sub-agent will provide feedback on your code and suggest improvements. You can then make the necessary changes and update your PR accordingly.
+   - Do not provide the sub-agent with any extra information of your changes. Only provide the sub-agent with the PR link as well as the working directory and let it form its own review based on the code and the issue spec. This is to ensure that the sub-agent's review is unbiased and based solely on the code and issue spec. Do not narrow it to a commit range or list what to look at; it reviews the whole PR.
+   - Fix each finding by its class, as the `agent-conventions` skill says: search for the same kind of defect across your change and fix every instance in the same commit.
    - Automatic review through sub-agents are only done once per PR. If you make changes to your PR after the sub-agent's review, there is no need to run another review through sub-agents. You can simply make the necessary changes and update your PR accordingly.
-8. **Do not flood the comment section with comments** - Any changes within spec either due to it being incomplete or due to a bug in the codebase should be mentioned in the commit message only. If any additional changes were made, they should be mentioned in the PR body under `## Additional changes`.
-9. **Clean up after merge** — `git worktree remove .worktree/issue-<n>`.
+9. **Do not flood the comment section with comments** - Any changes within spec either due to it being incomplete or due to a bug in the codebase should be mentioned in the commit message only. If any additional changes were made, they should be mentioned in the PR body under `## Additional changes`.
+10. **Clean up after merge** — `git worktree remove .worktree/issue-<n>`.
 
 ## Rules
 
@@ -52,9 +54,9 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
 - **Stay in scope:** no unrelated churn; keep the PR to what the issue asks.
 - **Honour the issue's `## Docs` note.** If the spec carries a `## Docs` section, update the named `BRIEF.md` / `ARCHITECTURE.md` / `MASTER.md` sections **in the same PR** — the reviewer treats an unmet `## Docs` note as a merge blocker. Otherwise leave those docs alone (`HANDOVER.md` is never yours to touch).
 
-## Focus — UI implementation
+## Focus — implementation
 
-You implement issues in the **app's UI code**, in whatever stack the repo's `ARCHITECTURE.md` / `AGENTS.md` describes. Your PRs route to **Reviewer — Code** (`reviewer-code`).
+You implement issues in any of the repo's code (app UI, libraries, packages, services), in whatever stack the repo's `ARCHITECTURE.md` / `AGENTS.md` describes. Your PRs route to **Reviewer — Code** (`reviewer-code`).
 
 - Match the surrounding code's conventions, naming, and idiom; no half-finished features or broken builds.
 - Follow the repo's documented data-flow patterns (state management, data fetching, backend seams) — don't introduce a different one.

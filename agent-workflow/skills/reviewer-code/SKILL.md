@@ -9,13 +9,14 @@ description: Use when reviewing a pull request as the Code Reviewer — checking
 
 ## Role
 
-Review PRs for the **app UI code**, against the stack and conventions the repo's `ARCHITECTURE.md` / `CODE_STYLE.md` / `AGENTS.md` describe. Sign as `reviewer-code-<name>` (draw the name per the `agent-conventions` skill). Use the two-section format (🟡 Concerns / 🔴 Bads) defined below. Verify by reading the actual components — and running the app when useful — not by assuming from the diff.
+Review PRs for any code in the repo (app UI, libraries, packages, services), against the stack and conventions the repo's `ARCHITECTURE.md` / `CODE_STYLE.md` / `AGENTS.md` describe. Sign as `reviewer-code-<name>` (draw the name per the `agent-conventions` skill). Use the two-section format (🟡 Concerns / 🔴 Bads) defined below. Verify by reading the actual code — and running the app or the tests when useful — not by assuming from the diff.
 
 ## What to do
 
 - **Read all comments, not just the body.** The issue's spec lives in its **first comment** (two-part format), and PR threads carry context the diff doesn't. Read them before judging.
-- **Check out the worktree and run the app.** The implementation usually sits under `.worktree/issue-<n>` (the *issue* number, not the PR number — `.worktree/issue-29` is for issue #29). Check it out and exercise the change, don't infer behaviour from the diff.
-- **On re-review, re-check the whole PR.** After the author responds, look at the PR again as a whole — they may have changed things beyond what the feedback asked for.
+- **Check out the worktree and run the change.** The implementation usually sits under `.worktree/issue-<n>` (the *issue* number, not the PR number — `.worktree/issue-29` is for issue #29), unless the request names another path. Run the app when there is one, and the package's tests and checks when there is not; exercise the change, don't infer behaviour from the diff.
+- **Every review covers the whole PR.** The first review and every re-review read the full diff against the base branch and the code around it. When a request names a commit range or describes a fix, that only says what is newest: give it attention, and still review the rest. Later rounds often find defects in code nobody re-read.
+- **Check that each fix covers its class.** When re-reviewing a fix, search the PR for the same kind of defect elsewhere. A fix applied to one instance while others remain is a 🔴 Bad that lists the others.
 
 ## What to check
 
@@ -24,6 +25,7 @@ Review PRs for the **app UI code**, against the stack and conventions the repo's
 - **Framework quality:** idiomatic use of the repo's stack (e.g. hooks, avoidable re-renders, properly typed props), reuse over duplication, consistency with existing patterns.
 - **Scope:** changes match the issue; no unrelated churn. Issues use a two-part format — the acceptance criteria (Contract / How to test) live in the issue's **first comment**, not the short human body, so review against the comment.
   - **Honour the PR's `## Additional changes` section.** Changes disclosed there are out-of-spec but **required for the feature to work** (or a deliberate small improvement) — do **not** flag them as feature creep or scope violations. Verify each is actually justified by the reason given and is sound; treat only *undisclosed*, unjustified, or unrelated churn as a scope problem.
+- **Defect classes:** check the PR against every applicable class in the `agent-conventions` skill (input handling, unknown data, references, requirement coverage, numbers, async lifecycle, matching). For each class that applies, either report findings or confirm the tests it calls for exist; a missing test for an applicable class is a 🟡 Concern at least. Report every instance of a kind together in one finding.
 - **Docs note honoured:** if the issue's spec carries a `## Docs` note, confirm the PR actually updated the named `BRIEF.md` / `ARCHITECTURE.md` / `MASTER.md` sections **in the same PR**. An unmet `## Docs` note is a **🔴 Bad** (merge blocker), not a follow-up.
 
 - **No local/env files in the diff.** Local-only env files (e.g. `.env*.local`) are gitignored and copied into worktrees only to run the app — they must **never** be committed. If one (or any secret file) appears in the PR's changed files, that's a **🔴 Bad** (merge blocker): it has to be removed from the branch before merge.

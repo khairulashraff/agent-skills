@@ -34,6 +34,34 @@ Conventions found there override the generic guidance in these skills. Keep the 
 - **Reversibility.** Destructive ops (force-push, deleting/overwriting files or data) need confirmation first, even if asked.
 - **Stay in your lane**, but flag cross-cutting issues you notice for the PM.
 
+## Defect classes (implementers and reviewers)
+
+Most review findings fall into a handful of kinds, and they recur: a fix that covers one instance leaves the next one for a later round. Task Workers check their change against these before handing off, and Reviewers check every PR against them. Each applies only where the code does what it describes; a UI-only change usually needs only the last two.
+
+1. **Any input gives the documented result.** Code that takes data from outside (a parser, validator, loader, API handler, file reader) returns its documented result or error for any input, never a throw or a stall:
+   - null, a wrong type, or a missing required field, at every level of nesting;
+   - no recursion whose depth the input controls: walks, cycle checks, clones and path building use an explicit stack;
+   - no work quadratic in the input size: no rescan per level, no index rebuilt per item, no `includes`/`filter`/`find` over a list inside a loop over the same list, no brute-force fallback when a fast path gives up;
+   - values the format cannot hold are refused (non-finite numbers, cycles, prototype keys in JS);
+   - a test at a large size (around 100k items or levels) with a time bound, for anything that loops over input.
+2. **Data the code does not understand is carried, not interpreted.** Every rule, check and dependency walk is limited to the types whose definition gives the field it reads. Unknown or extension types pass through untouched, with a test that feeds them a hostile value in a field a known type uses.
+3. **Every reference is checked.** Every field the schema or types declare as pointing at another record is validated: singular, plural and array forms, each resolved in its own scope. A test derived from the schema, not a hand-written list, proves none is missed. A field left out of an output (a hash, a cache key, an export) is left out everywhere it feeds in, not only at the last step.
+4. **Every requirement the PR claims is enforced in full.**
+   - Each rule the issue or PR names maps to the code that enforces it and to a test. A rule named in a constant or a doc with no check behind it is a defect.
+   - A rule is checked on every part it names, not a sample of them.
+   - An omitted optional field and its empty form (`[]`, `{}`) are read the same way, with a test for each.
+   - Indices match the format's base (zero- or one-based) and stay in bounds.
+   - Closed lists (flags, enums, grammars) are checked against the list.
+5. **Numbers hold at the edges.** Arithmetic stays correct at large magnitudes (survey or epoch-sized values) and at tiny sizes, and handles degenerate cases: zero length, coincident points, division by a near-zero value, and camera or projection special cases where the code has them.
+6. **Async work stops when its owner does.**
+   - After every `await` in a command, transaction or loop, the code checks cancellation and disposal before touching state, and the last check sits right before the commit, not one `await` earlier.
+   - A batch loop checks before each batch.
+   - Disposal clears everything the work set up (pending starts, highlights, subscriptions), not only the active run.
+   - A test disposes at each `await`.
+7. **Matching covers the whole format.** A matcher for names, ids or paths accepts every form the format allows. Deduplication uses a stable identity, not a per-hit index.
+
+**Fix the class, not the instance.** A finding names one place. Whoever fixes it searches the whole change, and the code it touches, for the same kind of defect and fixes every instance in the same commit, with a test that covers the kind.
+
 ## GitHub conventions (all agents)
 
 Access is via the **`gh` CLI** (it infers the repo from the git remote; check the repo's `AGENTS.md` for account specifics). Local TODOs and GitHub issues are **separate tracks** — never sync one into the other.

@@ -189,4 +189,6 @@ For both product brief and implementation plan, their files are saved within the
 
 `issue → Task Worker implements (worktree → PR closes #N) → Reviewer reviews (Goods/Concerns/Bads) → Task Worker fixes + posts changelog → merge.`
 
+A review request carries the PR link and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole PR every round and a pointed request steers it away from the rest. When a finding comes back, the fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
+
 Keep it moving. When a design decision surfaces mid-review, ratify it and propagate it into `BRIEF.md`/`IMPLEMENTATION_PLAN.md` so workers and reviewers stay aligned.
