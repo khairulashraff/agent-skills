@@ -38,12 +38,14 @@ Conventions found there override the generic guidance in these skills. Keep the 
 
 Most review findings fall into a handful of kinds, and they recur: a fix that covers one instance leaves the next one for a later round. Task Workers check their change against these before handing off, and Reviewers check every PR against them. Each applies only where the code does what it describes; a UI-only change usually needs only the last two.
 
+**State the supported range, and test at it.** Code that loops over input or does arithmetic on input values documents the range it supports: the largest input size and the magnitude of the values, set from what real data can reach with a wide margin (a site model's coordinates, not the limits of a float). Tests sit at that range, not beyond it. A finding that needs input outside the documented range is noted and out of scope: it is not fixed, and it does not hold up a push.
+
 1. **Any input gives the documented result.** Code that takes data from outside (a parser, validator, loader, API handler, file reader) returns its documented result or error for any input, never a throw or a stall:
    - null, a wrong type, or a missing required field, at every level of nesting;
    - no recursion whose depth the input controls: walks, cycle checks, clones and path building use an explicit stack;
    - no work quadratic in the input size: no rescan per level, no index rebuilt per item, no `includes`/`filter`/`find` over a list inside a loop over the same list, no brute-force fallback when a fast path gives up;
    - values the format cannot hold are refused (non-finite numbers, cycles, prototype keys in JS);
-   - a test at a large size (around 100k items or levels) with a time bound, for anything that loops over input.
+   - for anything that loops over input, one test per entry point that runs it at two sizes near the supported maximum (around 10k items is usually enough to expose quadratic work) and checks that the time grows near linearly, not against a wall-clock limit; nesting depth gets a test at the supported depth, since too deep a recursion crashes rather than slows.
 2. **Data the code does not understand is carried, not interpreted.** Every rule, check and dependency walk is limited to the types whose definition gives the field it reads. Unknown or extension types pass through untouched, with a test that feeds them a hostile value in a field a known type uses.
 3. **Every reference is checked.** Every field the schema or types declare as pointing at another record is validated: singular, plural and array forms, each resolved in its own scope. A test derived from the schema, not a hand-written list, proves none is missed. A field left out of an output (a hash, a cache key, an export) is left out everywhere it feeds in, not only at the last step.
 4. **Every requirement the PR claims is enforced in full.**
@@ -52,7 +54,7 @@ Most review findings fall into a handful of kinds, and they recur: a fix that co
    - An omitted optional field and its empty form (`[]`, `{}`) are read the same way, with a test for each.
    - Indices match the format's base (zero- or one-based) and stay in bounds.
    - Closed lists (flags, enums, grammars) are checked against the list.
-5. **Numbers hold at the edges.** Arithmetic stays correct at large magnitudes (survey or epoch-sized values) and at tiny sizes, and handles degenerate cases: zero length, coincident points, division by a near-zero value, and camera or projection special cases where the code has them.
+5. **Numbers hold at the edges.** Arithmetic stays correct across the documented range of values, at its large end (survey or epoch-sized values) and at tiny sizes, and handles degenerate cases: zero length, coincident points, division by a near-zero value, and camera or projection special cases where the code has them.
 6. **Async work stops when its owner does.**
    - After every `await` in a command, transaction or loop, the code checks cancellation and disposal before touching state, and the last check sits right before the commit, not one `await` earlier.
    - A batch loop checks before each batch.
