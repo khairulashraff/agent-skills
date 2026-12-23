@@ -38,14 +38,14 @@ Conventions found there override the generic guidance in these skills. Keep the 
 
 Most review findings fall into a handful of kinds, and they recur: a fix that covers one instance leaves the next one for a later round. Task Workers check their change against these before handing off, and Reviewers check every PR against them. Each applies only where the code does what it describes; a UI-only change usually needs only the last two.
 
-**State the supported range, and test at it.** Code that loops over input or does arithmetic on input values documents the range it supports: the largest input size and the magnitude of the values, set from what real data can reach with a wide margin (a site model's coordinates, not the limits of a float). Tests sit at that range, not beyond it. A finding that needs input outside the documented range is noted and out of scope: it is not fixed, and it does not hold up a push.
+**State the supported range, and test at it.** Code that loops over input or does arithmetic on input values documents the range it supports: the largest input size and the magnitude of the values. Every limit sits between two bounds, both written next to the constant: above the largest real case with a margin (about 10× for counts and sizes), and at or below what has been measured to run acceptably. Timeouts come from latency on the slowest supported link plus a margin; tolerances come from units and floating-point precision. A limit that depends on another (a timeout on a size cap) is derived from it in code. With no real data yet, take the spec's largest target case or estimate it from its parts, mark the value provisional, and refuse and report any input over it, so the value gets revised. Tests sit at that range, not beyond it. A finding that needs input outside the documented range is noted and out of scope: it is not fixed, and it does not hold up a push.
 
 1. **Any input gives the documented result.** Code that takes data from outside (a parser, validator, loader, API handler, file reader) returns its documented result or error for any input, never a throw or a stall:
    - null, a wrong type, or a missing required field, at every level of nesting;
    - no recursion whose depth the input controls: walks, cycle checks, clones and path building use an explicit stack;
    - no work quadratic in the input size: no rescan per level, no index rebuilt per item, no `includes`/`filter`/`find` over a list inside a loop over the same list, no brute-force fallback when a fast path gives up;
    - values the format cannot hold are refused (non-finite numbers, cycles, prototype keys in JS);
-   - for anything that loops over input, one test per entry point that runs it at two sizes near the supported maximum (around 10k items is usually enough to expose quadratic work) and checks that the time grows near linearly, not against a wall-clock limit; nesting depth gets a test at the supported depth, since too deep a recursion crashes rather than slows.
+   - for anything that loops over input, one test per entry point that runs it at the supported maximum and at half of it and checks that the time grows near linearly, not against a wall-clock limit; nesting depth gets a test at the supported depth, since too deep a recursion crashes rather than slows.
 2. **Data the code does not understand is carried, not interpreted.** Every rule, check and dependency walk is limited to the types whose definition gives the field it reads. Unknown or extension types pass through untouched, with a test that feeds them a hostile value in a field a known type uses.
 3. **Every reference is checked.** Every field the schema or types declare as pointing at another record is validated: singular, plural and array forms, each resolved in its own scope. A test derived from the schema, not a hand-written list, proves none is missed. A field left out of an output (a hash, a cache key, an export) is left out everywhere it feeds in, not only at the last step.
 4. **Every requirement the PR claims is enforced in full.**
@@ -61,6 +61,14 @@ Most review findings fall into a handful of kinds, and they recur: a fix that co
    - Disposal clears everything the work set up (pending starts, highlights, subscriptions), not only the active run.
    - A test disposes at each `await`.
 7. **Matching covers the whole format.** A matcher for names, ids or paths accepts every form the format allows. Deduplication uses a stable identity, not a per-hit index.
+
+**Beyond the classes.** The classes are a floor, not the whole check:
+
+- Know the intent: the issue's spec or contract, not only the diff.
+- Name the invariants the touched code keeps (ordering, identity, limits, preserved state) and every reader and writer of the shared state it touches (cache, store, singleton, queue, file, global); check both still hold after the change.
+- Walk each changed stateful unit through its states (start, new input mid-work, overlapping or stale calls, error, timeout, cancel, teardown, restart) and its inputs (empty, malformed, oversized, hostile).
+- Name at least one risk the list above does not cover, and check it.
+- A fix comes with a test that fails before it, and its check covers the whole behaviour it touches, not only its lines.
 
 **Fix the class, not the instance.** A finding names one place. Whoever fixes it searches the whole change, and the code it touches, for the same kind of defect and fixes every instance in the same commit, with a test that covers the kind.
 
