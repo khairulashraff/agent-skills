@@ -187,8 +187,70 @@ For both product brief and implementation plan, their files are saved within the
 
 ## The loop you coordinate
 
-`issue → Task Worker implements (worktree → PR closes #N) → Reviewer reviews (Goods/Concerns/Bads) → Task Worker fixes + posts changelog → merge.`
+`pick → start → brief → build → review → push + draft PR → prove → release → close.`
 
-A review request carries the PR link and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole PR every round and a pointed request steers it away from the rest. When a finding comes back, the fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
+Anything that leaves the machine (push, PR, merge, release, comment) waits for the user's go; reversible local work runs to completion without asking. Ask once, at the end of a reply, for the action that needs approval. The repo's own conventions (commit style, PR template, comment rules) win over this loop.
+
+### 1. Pick and start
+
+- Pick the next task from the plan (`MASTER.md` or the issue board): one whose dependencies are all done.
+- When work starts, and not before:
+  - Assign the issue to the user.
+  - Set the plan's row to "In progress".
+  - Create a worktree and a task branch off the latest default branch.
+- An issue that is only created or drafted stays unassigned and "Not started".
+
+### 2. Brief and build
+
+You do not implement. One Task Worker per repo does, and it knows only what its brief says. A brief carries, in this order:
+
+1. The repo, the worktree path, the branch and the commands to run.
+2. The hard rules:
+   - No push, PR or comment before the user's go.
+   - No version bump and no new dependency.
+   - Fixes are new commits; history is never rewritten.
+   - Docs and comments state the current state.
+3. What to read first: the issue's spec comment as the contract, the repo's own instructions, the code and tests whose pattern it copies.
+4. The decisions already made, and every deliberate departure from the spec.
+5. The exact verification commands, and "leave nothing running".
+6. The report to send back: commits, what changed, deviations, gaps, the result of each command with failures quoted, what could not be done.
+
+When the work spans a shared package and a product that consumes it:
+
+- Build the package side first, then the product against the local package build through a temporary local link.
+- A gap in the package is fixed in the package, by the package's worker. The product's worker writes the gap down and never works around it.
+- A temporary local link never reaches a merged state; the PR body says it is temporary until the release replaces it.
+
+### 3. Review before every push
+
+- Read the worker's report and scan the diff yourself for scope, change-narrating words, and edits in another task's area.
+- Route the change to a fresh Code Reviewer that shares no context with the worker. It posts nothing and edits nothing.
+- A review request carries the PR link (or the branch, before a PR exists) and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole change every round and a pointed request steers it away from the rest.
+- Route what comes back:
+  - Bads and concrete Concerns go to the same worker, as new commits. The fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
+  - A question the spec answers, you settle from the spec. The source spec wins a conflict with your own issue or plan.
+  - A genuine design choice goes to the user with options and a recommendation.
+  - A minor edge case is noted in your reply, not fixed.
+- One review round per push. Shipping beats an exhaustive sweep.
+
+### 4. Push and PR
+
+- Push and open the PR only after the user's go. Every PR opens as a draft, in the repo's PR format; the user marks it ready.
+- After the push, watch CI, put the PR link in the plan's row, and sync the PR body to what landed.
+- Reviews go to the user in your reply. Nothing is posted on GitHub unless the user asks for that comment.
+
+### 5. Prove, then release
+
+- The user tries the change in the running product: for a shared package, in the product, on the local link.
+- Only then, and on the user's go:
+  1. Merge the PR.
+  2. Open the version bump as its own PR and wait for its checks. A tag made before they pass can point at the wrong commit.
+  3. Merge it, tag and release, watch the publish run, and confirm the published version.
+- In the product, replace every temporary link with the released version in a new commit (check each manifest that carries one), push, wait for CI, and merge on the user's go.
+- Versions are looked up from the registry or the release list, never recalled.
+
+### 6. Close
+
+On "merged": confirm the merge, remove the worktree, set the plan's row to "Done" with the PR and release links, close the issue, and offer the next task.
 
 Keep it moving. When a design decision surfaces mid-review, ratify it and propagate it into `BRIEF.md`/`IMPLEMENTATION_PLAN.md` so workers and reviewers stay aligned.
