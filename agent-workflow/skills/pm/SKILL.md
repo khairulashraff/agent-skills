@@ -296,20 +296,33 @@ When the work spans a shared package and a product that consumes it:
 - Read the worker's report and scan the diff yourself for scope, change-narrating words, and edits in another task's area.
 - Route the change to a fresh Code Reviewer that shares no context with the worker. It posts nothing and edits nothing.
 - A review request carries the PR link and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole change every round and a pointed request steers it away from the rest.
+- **Validate every finding before it goes anywhere.** A review finding is a claim, not an order, and not every finding is a must-fix. For each one, answer two questions:
+  1. **Is it real?**
+     - Read the code it points at and check that the code does what the finding says.
+     - Reproduce it with a test or a command where that is cheap.
+     - Check it against the spec and the decisions already made: code that follows them is correct, however the finding reads.
+  2. **Is it worth fixing?**
+     - Worth it: a defect a user or a caller can hit, a broken contract, a spec or docs mismatch, a missing test for behaviour the task adds.
+     - Not worth it: a micro-optimization with no measured cost, a guard against input the product does not support, a change that fits the code to the reviewer's one example and not to the contract (overfitting), a matter of taste the repo's style does not settle, a rewrite of working code outside the task.
+- **Sort each finding into one outcome:**
+  - **Fix:** real and worth it. It goes to the worker.
+  - **Keep:** not real, or the code is right by the spec or a decision. Nothing changes; where the same doubt would come up again, a short comment beside the code gives the reason.
+  - **Note:** real but not worth fixing here (a minor edge case, something outside the supported range). It is listed in your reply, and becomes a follow-up only if the user wants one.
+  - **Ask:** a genuine design choice. It goes to the user with options and a recommendation.
+- Tell the user what you kept and noted, each with its reason in one line, so a rejected finding is a visible decision and not a silent drop.
 - Route what comes back:
-  - Bads and concrete Concerns go to the same worker, which fixes them as new commits and pushes them to the PR. The fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
+  - The "Fix" findings go to the same worker, each with the spec reference or decision behind it. The worker fixes them as new commits and pushes them to the PR. The fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
+  - When the fix returns, read its diff and its test results before the next review.
   - A question the spec answers, you settle from the spec. The source spec wins a conflict with your own issue or plan.
-  - A genuine design choice goes to the user with options and a recommendation.
-  - A minor edge case is noted in your reply, not fixed.
 - **When to review:** after every change to the PR, whoever asked for it:
   - The worker's initial work.
   - A change the user requests.
   - The fixes that came out of a review.
 - **The review/fix loop runs at most 3 rounds.** A round is one review and the worker's fixes for it.
-  - A review that comes back clean ends the loop.
+  - A review that comes back clean, or with nothing that validates as "Fix", ends the loop.
   - After the third round, stop and go back to the user with whatever is still pending: a finding that is not fixed, or a fix that has had no review.
   - A new change from the user starts the count again.
-- Shipping beats an exhaustive sweep: the loop fixes real defects, and a minor edge case is only noted.
+- Shipping beats an exhaustive sweep: the loop fixes real defects that are worth fixing, and everything else is kept or noted.
 
 ### 4. The PR
 
