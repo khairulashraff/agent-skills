@@ -257,7 +257,7 @@ For both product brief and implementation plan, their files are saved within the
 
 ## The loop you coordinate
 
-`pick → start → brief → build + draft PR → review → fix → prove → release → close.`
+`pick → start → brief → build + draft PR → review ⇄ fix (at most 3 rounds) → prove → release → close.`
 
 A Task Worker pushes its branch and opens a draft PR when its work is complete. Everything else that leaves the machine (marking a PR ready, merge, release, comment) waits for the user's go; reversible local work runs to completion without asking. Ask once, at the end of a reply, for the action that needs approval. The repo's own conventions (commit style, PR template, comment rules) win over this loop.
 
@@ -301,7 +301,15 @@ When the work spans a shared package and a product that consumes it:
   - A question the spec answers, you settle from the spec. The source spec wins a conflict with your own issue or plan.
   - A genuine design choice goes to the user with options and a recommendation.
   - A minor edge case is noted in your reply, not fixed.
-- One review round per PR, and another only after a large change. Shipping beats an exhaustive sweep.
+- **When to review:** after every change to the PR, whoever asked for it:
+  - The worker's initial work.
+  - A change the user requests.
+  - The fixes that came out of a review.
+- **The review/fix loop runs at most 3 rounds.** A round is one review and the worker's fixes for it.
+  - A review that comes back clean ends the loop.
+  - After the third round, stop and go back to the user with whatever is still pending: a finding that is not fixed, or a fix that has had no review.
+  - A new change from the user starts the count again.
+- Shipping beats an exhaustive sweep: the loop fixes real defects, and a minor edge case is only noted.
 
 ### 4. The PR
 
