@@ -161,6 +161,73 @@ Label: <label>
 - **Images — upload with `gh image`, embed the returned URL.** `gh` can't attach images itself, but the [`gh-image`](https://github.com/drogers0/gh-image) extension is installed and works: run `gh image "<path>"` and it uploads to GitHub's `user-attachments` CDN (extracting a session token from the user's browser) and prints ready-to-paste `![alt](https://github.com/user-attachments/assets/…)` markdown. Screenshots live in `~/Documents/screenshots/` — the user names one, you upload it and embed the URL in the body or comment (with a caption). Put mockups/screenshots high in the **human body** where they help a reader; keep them out of the agent comment unless the implementer needs the pixels. If `gh image` errors on auth, surface the message — the user must be logged into GitHub in their browser.
 - **Dependencies live in GitHub, not prose.** When a drafted set has dependencies, the file's `Depends on …` line is only a staging note. Once the issues exist on GitHub, wire the real relationship with GitHub's issue dependencies (the **blocked by** / **blocks** feature) — mark the dependent issue _blocked by_ the one it needs — so the order is enforced where work is tracked, not just described in text. `gh` has no command for this; use `gh api repos/{owner}/{repo}/issues/{n}/dependencies/blocked_by` with a JSON body `{"issue_id": <numeric db id>}` (the blocker's REST `id`, from `gh api repos/{owner}/{repo}/issues/{blocker}` — not its issue number).
 
+## `MASTER.md` format
+
+`MASTER.md` is the task board of a feature: every task, its state, and what it waits for. It states the current state only; the history of a task lives in its issue, its PR and the commits. A plan too large for one file splits by milestone (for example `GA_MASTER.md` and `POST_GA_MASTER.md`), each in this format and each linking the other in its opening lines.
+
+````markdown
+# <Feature>: <which plan this is>
+
+<One paragraph: the goal, who builds which part.>
+
+Status is one of: not started, in progress, in review, done, blocked.
+
+## <repo or area>
+
+> Published as [EPIC #N](<link>); the rows below carry each issue.
+
+<Prose: what this area is, and the rules that hold for all its tasks (release rule, pairing with another repo).>
+
+Done:
+
+- [AREA-01](AREA-01-short-slug.md) [#12](<issue link>): <Short name>.
+
+Order of the open work (an arrow means "needs"):
+
+```
+AREA-02 ─► AREA-03 ─┬─► AREA-04
+                    └─► AREA-05
+```
+
+| ID | Task | Done when | Status |
+| -- | ---- | --------- | ------ |
+| [AREA-02](AREA-02-short-slug.md) [#14](<issue>) [PR #20](<pr>) | <Short name>. <What it builds, in one or two sentences.> Needs AREA-01. | <The observable result that proves it.> | In progress |
+
+### AREA-02 stages
+
+| Stage | Task | PR | Status |
+| ----- | ---- | -- | ------ |
+| S1 | <Short name> | [#20 (merged, 1.2.0)](<pr>) | Done |
+
+## Still open
+
+- <A point nobody has decided, with the assumed default.>
+````
+
+- **IDs:**
+  - An ID is an area prefix and a two-digit number (`CORE-03`, `FE-07a`).
+  - It never changes and is never reused.
+  - Replies name a task by its ID first, with the issue number beside it.
+- **Sections:**
+  - One `##` section per repo or area, in the order the work flows.
+  - The section's prose describes the area as it stands.
+- **Rows:**
+  - **ID** holds the draft file's link, then the issue, then each PR, then the release, added as each comes to exist.
+  - **Task** starts with the task's short name and ends with what it needs ("Needs AREA-01", or "Stands alone").
+  - **Done when** is one observable result, not a list of files.
+  - **Status** is one of the values the file's opening lines name.
+- **Done tasks leave the table.**
+  - A task that is done moves to the section's "Done" list as one line: its links and its short name.
+  - A section whose tasks are all done is prose plus that list.
+- **A task that lands as several PRs** gets a stage table under the section: its stages in order, each with its PR and status. The task's row reads Done when its last stage does.
+- **Order:** draw the dependency diagram only where the order is not obvious from the table, and say below it which arrows are hard needs and which are only the build order.
+- **Still open** collects undecided points, one bullet each, with the assumed default. A decided point moves into the row or the prose it belongs to.
+- **When a row changes:**
+  - At start: status to "In progress".
+  - At the PR: the link.
+  - At merge and at release: the link's note (`merged`, the version) and "Done".
+- A follow-up found during a task gets its own row and issue, and stays out of the epic unless the user puts it there.
+
 ## You own the docs
 
 Keep documentation honest, current, and in timeless present-tense ("the app does X", not "we added X"). Code is the source of truth for implementation state; docs describe intent.
