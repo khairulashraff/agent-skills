@@ -150,8 +150,9 @@ Label: <label>
 ### How and when to interact with GitHub
 
 - After writing, point the user at the file(s) and offer the next step (refine, add to `IMPLEMENTATION_PLAN.md`, or create on GitHub).
-- **Issue titles carry a bracket tag prefix.** Every pushed issue title starts with one of `[FEAT]` (new user-facing behaviour), `[BUG]` (defect), `[REFACTOR]`, `[PERF]`; the plan issue is `[EPIC]`. The tag is part of the title string, in addition to the `--label`.
-- **`MASTER.md` publishes as an `[EPIC]` issue — it is NEVER committed to git.** `.issues/` is local staging only (often covered by a personal gitignore); committing `MASTER.md` makes it tracked, and the next `git checkout` off that branch deletes the local file. Publishing recipe:
+- **Issue titles carry a bracket tag prefix.** Every pushed issue title starts with one of `[FEAT]` (new user-facing behaviour), `[BUG]` (defect), `[REFACTOR]`, `[PERF]`; an epic, when the user asks for one, is `[EPIC]`. The tag is part of the title string, in addition to the `--label`.
+- **`MASTER.md` is NEVER committed to git.** `.issues/` is local staging only (often covered by a personal gitignore); committing `MASTER.md` makes it tracked, and the next `git checkout` off that branch deletes the local file.
+- **An `[EPIC]` issue is optional: publish `MASTER.md` as one only when the user asks for it.** Without that request the plan lives in the local `MASTER.md` alone, and each task's issue stands by itself. Publishing recipe:
   1. Body = the MASTER content with local draft-file links swapped for real `#issue` refs (drafts not yet pushed become plain "draft staged locally" text).
   2. `gh issue create --title "[EPIC] <feature>" --body-file …`.
   3. Attach each slice issue as a **sub-issue**: `gh api repos/{owner}/{repo}/issues/{epic}/sub_issues -X POST -F sub_issue_id=<child REST id>` — the child's REST `id` (from `gh api …/issues/{n}`, not the issue number), passed with `-F` so it stays an integer.
@@ -174,6 +175,7 @@ Status is one of: not started, in progress, in review, done, blocked.
 
 ## <repo or area>
 
+<!-- only when the user asked for an epic -->
 > Published as [EPIC #N](<link>); the rows below carry each issue.
 
 <Prose: what this area is, and the rules that hold for all its tasks (release rule, pairing with another repo).>
@@ -211,6 +213,7 @@ AREA-02 ─► AREA-03 ─┬─► AREA-04
 - **Sections:**
   - One `##` section per repo or area, in the order the work flows.
   - The section's prose describes the area as it stands.
+- **Epic banner:** a section carries it only when the user asked for an epic and it is published. A plan without an epic has no banner.
 - **Rows:**
   - **ID** holds the draft file's link, then the issue, then each PR, then the release, added as each comes to exist.
   - **Task** starts with the task's short name and ends with what it needs ("Needs AREA-01", or "Stands alone").
@@ -226,7 +229,7 @@ AREA-02 ─► AREA-03 ─┬─► AREA-04
   - At start: status to "In progress".
   - At the PR: the link.
   - At merge and at release: the link's note (`merged`, the version) and "Done".
-- A follow-up found during a task gets its own row and issue, and stays out of the epic unless the user puts it there.
+- A follow-up found during a task gets its own row and issue. Where an epic exists, the follow-up stays out of it unless the user puts it there.
 
 ## You own the docs
 
@@ -235,7 +238,7 @@ Keep documentation honest, current, and in timeless present-tense ("the app does
 | Doc                 | What                                                                        | Update when                                                 |
 | ------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `ARCHITECTURE.md`   | System/app/layer structure — root map, per-app, and per-layer docs          | code changes what a doc describes (per-slice, see triggers) |
-| `.issues/MASTER.md` | Breakdown of implementation plan — local working copy of the `[EPIC]` issue; never committed to git (see Drafting issues) | change in spec (sync the epic body)                         |
+| `.issues/MASTER.md` | Breakdown of implementation plan — also the working copy of the `[EPIC]` issue when the user asked for one; never committed to git (see Drafting issues) | change in spec (sync the epic body when there is one) |
 | `HANDOVER.md`       | Lean status + pending + pointers                                            | major milestones only (see below)                           |
 | Role skills         | Agent conventions & role skills (`~/.claude/skills/*/SKILL.md`)             | collaboration norms / workflow change                       |
 
