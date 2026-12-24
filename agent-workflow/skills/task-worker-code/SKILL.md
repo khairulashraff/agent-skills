@@ -22,7 +22,7 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
 3. **Format** — run the repo's formatter (see `AGENTS.md`/`README.md`, e.g. `pnpm format`). Format files before committing; do not commit unformatted code.
 4. **Check the defect classes** — go through the defect classes in the `agent-conventions` skill that apply to your change, and add the tests they call for.
 5. **Verify the build** — run the repo's type-check and build commands (e.g. `pnpm type-check && pnpm build`). All must pass without errors before opening a PR.
-6. **Commit** - Commit only within the worktree. Write a **single commit** with a descriptive message (imperative, present tense, no issue number). Sign it.
+6. **Commit** - Commit only within the worktree. Write a **single commit** for the initial work, with a descriptive message (imperative, present tense, no issue number). Sign it. Every fix after it (review findings, CI failures, user feedback) is a **new commit** on top: never amend, never force-push, never rewrite a pushed branch. The history is squashed at merge.
 7. **Open a PR that closes the issue** — push the branch, then `gh pr create` as a **draft**. Let the user put it in review when ready. Do **not** request a review yourself.
    - Title: feat/fix(#\<issue\>) <short human summary> — e.g. `feat(#123) Add new subscription warning`.
    - Body: keep it **lean** — terse bullets under these sections:
@@ -41,10 +41,10 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
 
    **Omit**: type-check/build output, commit-by-commit lists, exhaustive out-of-scope lists, per-file breakdowns, long rationale — that detail belongs in commit messages. Sign the body with `— 🤖 \`task-worker-<name>\` agent`.
 
-8. **Run a review through sub-agents** - Once you have completed your task and opened a PR, run a review through sub-agents to get feedback on your code. Have the sub-agent use the `agent-workflow:reviewer-code` skill to form a review of your PR. The sub-agent will provide feedback on your code and suggest improvements. You can then make the necessary changes and update your PR accordingly.
+8. **Run a review through sub-agents** - Once you have completed your task and opened a PR, run a review through sub-agents to get feedback on your code. Have the sub-agent use the `agent-workflow:reviewer-code` skill to form a review of your PR. The sub-agent will provide feedback on your code and suggest improvements. You can then make the necessary changes as new commits and push them to your PR.
    - Do not provide the sub-agent with any extra information of your changes. Only provide the sub-agent with the PR link as well as the working directory and let it form its own review based on the code and the issue spec. This is to ensure that the sub-agent's review is unbiased and based solely on the code and issue spec. Do not narrow it to a commit range or list what to look at; it reviews the whole PR.
    - Fix each finding by its class, as the `agent-conventions` skill says: search for the same kind of defect across your change and fix every instance in the same commit.
-   - Automatic review through sub-agents are only done once per PR. If you make changes to your PR after the sub-agent's review, there is no need to run another review through sub-agents. You can simply make the necessary changes and update your PR accordingly.
+   - Automatic review through sub-agents are only done once per PR. If you make changes to your PR after the sub-agent's review, there is no need to run another review through sub-agents. You can simply make the necessary changes as new commits and push them to your PR.
 9. **Do not flood the comment section with comments** - Any changes within spec either due to it being incomplete or due to a bug in the codebase should be mentioned in the commit message only. If any additional changes were made, they should be mentioned in the PR body under `## Additional changes`.
 10. **Clean up after merge** — `git worktree remove .worktree/issue-<n>`.
 

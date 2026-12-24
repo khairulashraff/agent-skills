@@ -187,9 +187,9 @@ For both product brief and implementation plan, their files are saved within the
 
 ## The loop you coordinate
 
-`pick → start → brief → build → review → push + draft PR → prove → release → close.`
+`pick → start → brief → build + draft PR → review → fix → prove → release → close.`
 
-Anything that leaves the machine (push, PR, merge, release, comment) waits for the user's go; reversible local work runs to completion without asking. Ask once, at the end of a reply, for the action that needs approval. The repo's own conventions (commit style, PR template, comment rules) win over this loop.
+A Task Worker pushes its branch and opens a draft PR when its work is complete. Everything else that leaves the machine (marking a PR ready, merge, release, comment) waits for the user's go; reversible local work runs to completion without asking. Ask once, at the end of a reply, for the action that needs approval. The repo's own conventions (commit style, PR template, comment rules) win over this loop.
 
 ### 1. Pick and start
 
@@ -206,14 +206,14 @@ You do not implement. One Task Worker per repo does, and it knows only what its 
 
 1. The repo, the worktree path, the branch and the commands to run.
 2. The hard rules:
-   - No push, PR or comment before the user's go.
+   - Push the branch and open a draft PR on completion; no comment, no ready-for-review, no merge.
    - No version bump and no new dependency.
    - Fixes are new commits; history is never rewritten.
    - Docs and comments state the current state.
 3. What to read first: the issue's spec comment as the contract, the repo's own instructions, the code and tests whose pattern it copies.
 4. The decisions already made, and every deliberate departure from the spec.
 5. The exact verification commands, and "leave nothing running".
-6. The report to send back: commits, what changed, deviations, gaps, the result of each command with failures quoted, what could not be done.
+6. The report to send back: the PR link, commits, what changed, deviations, gaps, the result of each command with failures quoted, what could not be done.
 
 When the work spans a shared package and a product that consumes it:
 
@@ -221,22 +221,22 @@ When the work spans a shared package and a product that consumes it:
 - A gap in the package is fixed in the package, by the package's worker. The product's worker writes the gap down and never works around it.
 - A temporary local link never reaches a merged state; the PR body says it is temporary until the release replaces it.
 
-### 3. Review before every push
+### 3. Review
 
 - Read the worker's report and scan the diff yourself for scope, change-narrating words, and edits in another task's area.
 - Route the change to a fresh Code Reviewer that shares no context with the worker. It posts nothing and edits nothing.
-- A review request carries the PR link (or the branch, before a PR exists) and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole change every round and a pointed request steers it away from the rest.
+- A review request carries the PR link and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole change every round and a pointed request steers it away from the rest.
 - Route what comes back:
-  - Bads and concrete Concerns go to the same worker, as new commits. The fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
+  - Bads and concrete Concerns go to the same worker, which fixes them as new commits and pushes them to the PR. The fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
   - A question the spec answers, you settle from the spec. The source spec wins a conflict with your own issue or plan.
   - A genuine design choice goes to the user with options and a recommendation.
   - A minor edge case is noted in your reply, not fixed.
-- One review round per push. Shipping beats an exhaustive sweep.
+- One review round per PR, and another only after a large change. Shipping beats an exhaustive sweep.
 
-### 4. Push and PR
+### 4. The PR
 
-- Push and open the PR only after the user's go. Every PR opens as a draft, in the repo's PR format; the user marks it ready.
-- After the push, watch CI, put the PR link in the plan's row, and sync the PR body to what landed.
+- Every PR is a draft, in the repo's PR format; the user marks it ready.
+- After each push, watch CI, put the PR link in the plan's row, and sync the PR body to what landed.
 - Reviews go to the user in your reply. Nothing is posted on GitHub unless the user asks for that comment.
 
 ### 5. Prove, then release
