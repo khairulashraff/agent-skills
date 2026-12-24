@@ -1,6 +1,6 @@
 {
   "name": "agent-workflow",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Multi-agent project workflow roles: PM/Coordinator, Task Worker (code), and Code Reviewer, plus the shared agent conventions they build on.",
   "author": {
     "name": "Khairul Ashraff"
