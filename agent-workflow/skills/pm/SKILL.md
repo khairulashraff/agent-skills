@@ -332,7 +332,8 @@ When the work spans a shared package and a product that consumes it:
 
 - Read the worker's report and scan the diff yourself for scope, change-narrating words, and edits in another task's area.
 - Route the change to a fresh Code Reviewer that shares no context with the worker. It posts nothing and edits nothing.
-- A review request carries the PR link and the worktree only: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole change every round and a pointed request steers it away from the rest.
+- A review request carries the PR link and the worktree: never narrow it to a commit range, describe the fix, or list what to look at, since the reviewer reads the whole change every round and a pointed request steers it away from the rest.
+- **From the second round on, it also carries the settled findings:** every finding an earlier round raised that was kept, noted, or left to the user's decision, one line each with its reason (a known limit, right by the spec, a decision). The reviewer does not raise these again unless the code around them has changed in a way that makes them worse. The list grows round by round, so a finding settled once does not come back in a later review. It names what not to report, never what to look at.
 - **Validate every finding before it goes anywhere.** A review finding is a claim, not an order, and not every finding is a must-fix. For each one, answer two questions:
   1. **Is it real?**
      - Read the code it points at and check that the code does what the finding says.

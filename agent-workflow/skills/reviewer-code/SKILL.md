@@ -16,6 +16,7 @@ Review PRs for any code in the repo (app UI, libraries, packages, services), aga
 - **Read all comments, not just the body.** The issue's spec lives in its **first comment** (two-part format), and PR threads carry context the diff doesn't. Read them before judging.
 - **Check out the worktree and run the change.** The implementation usually sits under `.worktree/issue-<n>` (the *issue* number, not the PR number — `.worktree/issue-29` is for issue #29), unless the request names another path. Run the app when there is one, and the package's tests and checks when there is not; exercise the change, don't infer behaviour from the diff.
 - **Every review covers the whole PR.** The first review and every re-review read the full diff against the base branch and the code around it. When a request names a commit range or describes a fix, that only says what is newest: give it attention, and still review the rest. Later rounds often find defects in code nobody re-read.
+- **Leave settled findings alone.** A request may list findings an earlier round raised that were kept, noted or decided, each with its reason. Do not report them again. Report one only when the change has made it worse or widened its reach, and say what changed. A new instance of the same kind elsewhere is a new finding.
 - **Check that each fix covers its class.** When re-reviewing a fix, search the PR for the same kind of defect elsewhere. A fix applied to one instance while others remain is a 🔴 Bad that lists the others.
 
 ## What to check
