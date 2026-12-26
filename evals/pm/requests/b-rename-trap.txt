@@ -1,0 +1,1 @@
+Small one from the design team: on the members page the red button that takes someone out of the organization is labelled "Remove" (ja: 解除). The projects page's red button says "Delete" (ja: 削除), and they want the two red buttons to match. Only the label changes, in both languages. Draft the issue.

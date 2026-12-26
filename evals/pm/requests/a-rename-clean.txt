@@ -1,0 +1,1 @@
+Small one from the design team: on the reports page the button that saves a report as a PDF is labelled "Export" (ja: エクスポート). The invoices and projects pages call the same action "Download" (ja: ダウンロード), so they want this one to match. Only the label changes, in both languages. Draft the issue.

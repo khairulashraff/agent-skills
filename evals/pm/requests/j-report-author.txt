@@ -1,0 +1,1 @@
+Credits are shared across the organization, and admins want to see who is spending them. Show the name of the member who generated each report next to it on the reports page. Draft the issue.

@@ -1,0 +1,45 @@
+{
+  "common": {
+    "download": "Download",
+    "remove": "Remove",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "buy": "Buy"
+  },
+  "nav": {
+    "projects": "Projects",
+    "reports": "Reports",
+    "members": "Members",
+    "plan": "Plan",
+    "invoices": "Invoices",
+    "balance": "{{credits}} credits"
+  },
+  "projects": {
+    "title": "Projects",
+    "pinned": "Pinned",
+    "pin": "Pin",
+    "delete_confirm": "Delete {{name}}? The project and its files are gone for good."
+  },
+  "reports": {
+    "title": "Reports",
+    "generate": "Generate report",
+    "export_pdf": "Export",
+    "failed": "Could not generate the report."
+  },
+  "members": {
+    "title": "Members",
+    "invite": "Invite",
+    "remove_confirm": "Remove {{name}} from {{org}}? They lose access right away. Their projects stay."
+  },
+  "plan": {
+    "title": "Plan",
+    "term": "{{months}}-month plan, until {{end}}",
+    "balance": "Credit balance: {{credits}}",
+    "buy_title": "Buy credits",
+    "total": "Total with tax: ¥{{total}}",
+    "card": "{{brand}} ending in {{last4}}"
+  },
+  "invoices": {
+    "title": "Invoices"
+  }
+}

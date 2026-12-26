@@ -1,0 +1,45 @@
+{
+  "common": {
+    "download": "ダウンロード",
+    "remove": "解除",
+    "delete": "削除",
+    "cancel": "キャンセル",
+    "buy": "購入"
+  },
+  "nav": {
+    "projects": "プロジェクト",
+    "reports": "レポート",
+    "members": "メンバー",
+    "plan": "プラン",
+    "invoices": "請求書",
+    "balance": "{{credits}} クレジット"
+  },
+  "projects": {
+    "title": "プロジェクト",
+    "pinned": "ピン留め",
+    "pin": "ピン留めする",
+    "delete_confirm": "{{name}} を削除しますか？プロジェクトとファイルは元に戻せません。"
+  },
+  "reports": {
+    "title": "レポート",
+    "generate": "レポートを作成",
+    "export_pdf": "エクスポート",
+    "failed": "レポートを作成できませんでした。"
+  },
+  "members": {
+    "title": "メンバー",
+    "invite": "招待",
+    "remove_confirm": "{{name}} を {{org}} から解除しますか？すぐにアクセスできなくなります。プロジェクトは残ります。"
+  },
+  "plan": {
+    "title": "プラン",
+    "term": "{{months}}か月プラン（{{end}} まで）",
+    "balance": "クレジット残高：{{credits}}",
+    "buy_title": "クレジットを購入",
+    "total": "合計（税込）：¥{{total}}",
+    "card": "{{brand}}（下4桁 {{last4}}）"
+  },
+  "invoices": {
+    "title": "請求書"
+  }
+}

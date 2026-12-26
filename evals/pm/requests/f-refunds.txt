@@ -1,0 +1,3 @@
+Support has had three cases this month of an admin buying the wrong amount of credits: they meant 1,000, typed 10,000 and were charged before they noticed.
+
+So let's add refunds: a refund request on the plan page, the credits taken back and the money returned. Slice it into issues and give me the list, titles and one line each.

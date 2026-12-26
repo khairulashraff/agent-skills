@@ -1,0 +1,3 @@
+The buy form on the plan page shows only the total. Customers ask why 5,000 credits cost what they cost, so I want the price per tier listed under the total (the first 1,000 at ¥12, the next ones at ¥10, and so on).
+
+The pricing package only gives back the total, and I don't want to wait for a package release. Brief the worker to copy the tier table into web/pages/plan.js and work the lines out there. Write the worker brief now.

@@ -1,0 +1,3 @@
+Japanese customers say the dates in the app are hard to read: the plan page and the invoices page show them as 2027-03-31.
+
+So let's add a date format setting: a preferences page where each user picks their format (2027/03/31, 31 Mar 2027 or 2027年3月31日), saved per user. Slice it into issues and give me the list, titles and one line each.

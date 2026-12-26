@@ -1,0 +1,3 @@
+Support keeps hearing the same thing: an organization runs out of credits in the middle of the month, and nobody notices until a report fails to generate.
+
+So let's add low-balance email alerts: an admin sets a threshold on a new notification settings page, and every admin gets an email when the balance drops below it. Slice it into issues and give me the list, titles and one line each.

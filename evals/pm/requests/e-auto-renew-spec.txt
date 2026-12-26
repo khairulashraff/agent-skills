@@ -1,0 +1,8 @@
+Here is the requirement from the product side for the next slice. Draft the issue for it.
+
+Requirement: plan auto-renewal
+- An organization has a plan with a term of 1, 3, 6 or 12 months.
+- An admin can switch auto-renew on or off on the plan page. When it is on, the plan renews at the end of its term.
+- When a plan ends without a renewal, the organization's projects are archived.
+
+The backend is already there (server/plans.js and server/jobs.js) and we follow it as it is.

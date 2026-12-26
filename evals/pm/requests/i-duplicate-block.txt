@@ -1,0 +1,3 @@
+Support keeps hearing this: someone generates a report, it doesn't show up, so they generate it again and the organization is charged twice.
+
+So let's add duplicate protection: the server refuses to generate a report for the same project twice within ten minutes, and the page says why. Draft the issue.
