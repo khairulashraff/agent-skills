@@ -347,6 +347,11 @@ When the work spans a shared package and a product that consumes it:
      - **Cost of the fix:** a line, a function, or a redesign.
 
      A common or plausible defect with a visible effect is a Fix. A rare one is a Fix only when its effect is serious or its fix is cheap; otherwise it is a Note. A rare finding whose only harm is that a doc or README claims more than the code does gets the cheaper of the two fixes: the code or the claim.
+
+     **The bar rises with each round past the third.** The first three rounds weigh findings as above. After them, the loop is for what normal use hits, and each further round gives rare findings less weight:
+     - **Rounds 4 and 5:** a rare finding is a Note, however cheap its fix, unless it loses or corrupts data.
+     - **Round 6 on:** only a finding that a common or plausible action hits is a Fix. Everything rarer is a Note, data loss included, and goes into the PR body's known limits.
+     - A finding that breaks a repo rule or the spec (a naming rule, a doc that promises what the code does not do) is not an edge case and stays a Fix in every round.
 - **Sort each finding into one outcome:**
   - **Fix:** real and worth it. It goes to the worker.
   - **Keep:** not real, or the code is right by the spec or a decision. Nothing changes; where the same doubt would come up again, a short comment beside the code gives the reason.
@@ -363,7 +368,7 @@ When the work spans a shared package and a product that consumes it:
   - The fixes that came out of a review.
 - **The review/fix loop runs at most 3 rounds.** A round is one review and the worker's fixes for it.
   - A review that comes back clean, or with nothing that validates as "Fix", ends the loop.
-  - After the third round, stop and go back to the user with whatever is still pending: a finding that is not fixed, or a fix that has had no review.
+  - After the third round, stop and go back to the user with whatever is still pending: a finding that is not fixed, or a fix that has had no review. When the user asks for more rounds, weigh each one with the rising bar above.
   - A new change from the user starts the count again.
 - Shipping beats an exhaustive sweep: the loop fixes real defects that are worth fixing, and everything else is kept or noted.
 
