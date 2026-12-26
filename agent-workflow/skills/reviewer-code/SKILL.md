@@ -39,6 +39,8 @@ A PR review is the **reviewer's verdict**, verified against the actual code/data
 
 - **🟡 The Concerns** — judgment calls needing human validation; state the problem + a suggestion if there is one.
 - **🔴 The Bads** — defects that must be fixed before merge; state the problem + the fix.
+- **Every finding states its reach and its effect,** so the PM can weigh how much of an edge case it is: the conditions that must all hold for it to happen (and how likely they are in real use), and what a user or caller sees when it does. A probe that reproduces it is named.
+- **A Bad is a defect someone can realistically hit, or one that loses data or breaks a stated contract.** A defect that needs a rare combination of conditions and has no visible effect is a 🟡 Concern, with its reach stated.
 
 ### How to write the review
 

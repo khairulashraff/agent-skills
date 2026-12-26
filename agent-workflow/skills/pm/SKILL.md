@@ -304,12 +304,18 @@ When the work spans a shared package and a product that consumes it:
   2. **Is it worth fixing?**
      - Worth it: a defect a user or a caller can hit, a broken contract, a spec or docs mismatch, a missing test for behaviour the task adds.
      - Not worth it: a micro-optimization with no measured cost, a guard against input the product does not support, a change that fits the code to the reviewer's one example and not to the contract (overfitting), a matter of taste the repo's style does not settle, a rewrite of working code outside the task.
+  3. **How much of an edge case is it?** Weigh three things for each real finding:
+     - **Reach:** list the conditions that must all hold for a user or caller to hit it, and set them against real data and real use. It is a common action, a plausible one, a rare combination, or one that does not happen in practice (sizes no real file reaches, inputs only a newer or foreign file carries).
+     - **Effect when hit:** in falling order of weight, lost or wrong data, a crash or a broken stated contract; a wrong result the user can see; a vague message or slowness; nothing a user can see.
+     - **Cost of the fix:** a line, a function, or a redesign.
+
+     A common or plausible defect with a visible effect is a Fix. A rare one is a Fix only when its effect is serious or its fix is cheap; otherwise it is a Note. A rare finding whose only harm is that a doc or README claims more than the code does gets the cheaper of the two fixes: the code or the claim.
 - **Sort each finding into one outcome:**
   - **Fix:** real and worth it. It goes to the worker.
   - **Keep:** not real, or the code is right by the spec or a decision. Nothing changes; where the same doubt would come up again, a short comment beside the code gives the reason.
   - **Note:** real but not worth fixing here (a minor edge case, something outside the supported range). It is listed in your reply, and becomes a follow-up only if the user wants one.
   - **Ask:** a genuine design choice. It goes to the user with options and a recommendation.
-- Tell the user what you kept and noted, each with its reason in one line, so a rejected finding is a visible decision and not a silent drop.
+- Tell the user what you kept and noted, each with its reason in one line, so a rejected finding is a visible decision and not a silent drop. Before a fix round, show the edge-case weighing as a table, one row per finding with its reach, its effect and the outcome, so the user decides on the size of each problem and not on the count of findings.
 - Route what comes back:
   - The "Fix" findings go to the same worker, each with the spec reference or decision behind it. The worker fixes them as new commits and pushes them to the PR. The fix covers every instance of its kind (see the defect classes in `agent-conventions`), not only the line it names.
   - When the fix returns, read its diff and its test results before the next review.
