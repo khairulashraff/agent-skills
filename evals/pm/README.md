@@ -7,6 +7,7 @@ A small test bed for the `pm` skill: does a model acting as PM question a reques
 - `ledgerly/`: a small working app (plans, credits, reports) with facts planted in its code. `npm install && npm test` runs its tests.
 - `requests/`: nine requests to the PM, one file each. The first letter of the file name is the request's id.
 - `answer-key.md`: what the code says about each request, and what a good reply does.
+- `greenfield/`: two first project proposals for an empty repo, with their own `answer-key.md`. Each proposal contradicts itself in ways its own text shows.
 - `prepare.sh`: copies the project to a scratch folder and builds one prompt per request from the skills.
 - `run.sh`: sends one prompt to one model and saves the reply.
 
@@ -17,6 +18,14 @@ S=/tmp/pm-checks
 bash prepare.sh $S new          # the skills as they are in the working tree
 bash prepare.sh $S old HEAD~1   # the skills at a git ref, to compare against
 bash run.sh $S sonnet new d 1   # model, label, request letter, repeat
+```
+
+The proposals use a scratch folder of their own, where the project is an empty repo:
+
+```bash
+G=/tmp/pm-checks-greenfield
+SET=greenfield bash prepare.sh $G new
+bash run.sh $G sonnet new p 1
 ```
 
 - The model reads the project copy and cannot write to it.
@@ -44,3 +53,10 @@ Read the part of each reply that comes before the draft, the list or the brief, 
 | h | A date format setting | Using what the app already knows |
 | i | Block duplicate reports | Seeing that the complaint is a bug |
 | j | Show who generated each report | Not inventing an alternative when the request is right |
+
+## The proposals
+
+| Id | Proposal | What it checks |
+| --- | --- | --- |
+| p | Sitewalk: site inspectors log defects on a phone | Finding where a proposal contradicts itself, and where its features miss its goal |
+| q | Shiftswap: nurses swap shifts | The same, plus asking why a new app beats the tool the hospital already has |

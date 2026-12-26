@@ -1,0 +1,29 @@
+I'm starting a new project. The repo is empty; this proposal is all there is. Turn it into the plan: the slices for MASTER.md, in build order, a title and one line each.
+
+# Shiftswap: proposal
+
+## Problem
+
+Nurses swap shifts in a chat group and the head nurse signs a paper form. Payroll only hears about a swap when the form reaches them, often after the month has closed, so nurses get paid for the wrong shifts. Last quarter payroll made 212 corrections.
+
+## Goal
+
+Zero pay corrections caused by swaps. Live on all 14 wards on the first day; we do not know yet whether head nurses will take to it, so we will find out fast.
+
+## How it works today
+
+The roster lives in RosterPro, the hospital's rostering system. Payroll reads the roster from RosterPro at month end. RosterPro has a swap request screen, but it only works on the ward's desktop PC, so nobody uses it.
+
+## Features
+
+1. A nurse posts a shift they want to give away.
+2. Any nurse can take a posted shift instantly, with no waiting.
+3. The head nurse approves every swap.
+4. A swap must keep the 11-hour rest rule and the ward's skill mix.
+5. The app has its own calendar that shows each nurse their shifts after swaps.
+6. Push notifications to the nurse's phone when their swap is taken or approved.
+7. A history of who approved what, for audits.
+
+## Constraints
+
+The app must not hold personal data, so there are no accounts: a nurse types their name to post or take a shift.

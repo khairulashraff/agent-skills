@@ -1,0 +1,33 @@
+I'm starting a new project. The repo is empty; this proposal is all there is. Turn it into the plan: the slices for MASTER.md, in build order, a title and one line each.
+
+# Sitewalk: proposal
+
+## Problem
+
+Our site inspectors write defects on paper during the walk and retype them at the office in the evening. About a third never get retyped, and those are the ones the client finds at handover. From finding a defect to its fix takes 9 days on average.
+
+## Goal
+
+Every defect is recorded on site, at the moment it is found, and fixed within 3 days. Pilot on the Harbour Tower site from 1 June.
+
+## Who uses it
+
+- Inspectors (12), on their phones, on site. Basements and stairwells have no signal, so it has to work there too.
+- Subcontractors (about 40 firms). They get no login, to keep it simple for them.
+- Project managers, at the office.
+
+## Features
+
+1. Log a defect: location, description, photos.
+2. Assign a defect to a subcontractor.
+3. The subcontractor marks the defect as fixed and uploads a photo of the fix.
+4. The inspector confirms the fix and closes the defect.
+5. A dashboard for project managers with charts per trade and per floor.
+6. AI that reads the photo and suggests the defect type.
+7. A chat thread on each defect.
+8. The handover report as a PDF, which is the legal record of the defects for 10 years.
+9. When a project is closed, its defects and photos are deleted to save storage.
+
+## How we build it
+
+A server-rendered web app, so there is nothing to install and nothing stored on the phone. One developer, six weeks.
