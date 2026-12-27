@@ -13,6 +13,17 @@ Claude Code plugin bundling the role skills for a multi-agent project workflow: 
 
 Each role skill loads `agent-conventions` as its shared background. Project-specific facts are expected to live in the target repo, not in these skills — the skills stay generic and portable across projects.
 
+### The two files of a skill
+
+Each skill's folder holds two files:
+
+| File           | What belongs in it                                                                                                                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PRACTICES.md` | How to do the work well, true whoever runs the agent: standards, checks, how to slice, brief, review and write. It names no `gh` or `git worktree` command, Claude Code tool, agent signature, `HANDOVER.md` or plugin file. |
+| `SKILL.md`     | How the work is run in Claude Code: GitHub, worktrees, signing, the project's working files and the steps of each role. It starts by having the agent read `PRACTICES.md`.                                             |
+
+A rule lives in one of the two, and `SKILL.md` points to the section that holds it. Another tool that runs agents, and does those steps itself, can read `PRACTICES.md` alone: it needs no front matter and no other part of the plugin, and where it says "the shared conventions" it means the `PRACTICES.md` of `agent-conventions`.
+
 ## Project docs the skills expect
 
 On session start every agent orients from these files at the repo root, **if they exist** (missing ones are skipped silently, so a repo can adopt the workflow incrementally). Conventions found in them override the generic guidance in the skills. All are written in timeless present tense ("the app does X", not "we added X") — code is the source of truth for implementation state; docs describe intent.
