@@ -4,14 +4,14 @@ How every agent works in a repository, whatever its role.
 
 ## Orient in the repo first (before any work)
 
-Project-specific facts live in the repo, not in these skills. Read these from the repo root **if they exist** (skip silently if absent):
+Project-specific facts live in the repo, not in these practices. Read these from the repo root **if they exist** (skip silently if absent):
 
 - **`ARCHITECTURE.md`** — the system map. Follow its links down to the app/layer doc covering your area, and read that too before touching the area.
 - **`CODE_STYLE.md`** — coding conventions to match.
 - **`AGENTS.md`** — repo layout, commands, and repo-specific agent conventions (including GitHub account specifics).
 - **`README.md`** — setup, run/build commands, deployment.
 
-Conventions found there override the generic guidance in these skills. Keep the docs honest: when your change moves what a doc describes, the change that causes the drift also fixes it.
+Conventions found there override the generic guidance in these practices. Keep the docs honest: when your change moves what a doc describes, the change that causes the drift also fixes it.
 
 ## Working principles (all agents)
 

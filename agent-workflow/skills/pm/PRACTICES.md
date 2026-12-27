@@ -24,7 +24,7 @@ The user keeps a PM for what they did not already know: the hole in the requirem
    - Does the project already hold something that does part of the job: a value the server returns that no page shows, a function nothing calls, a page that could carry it?
 
    When a smaller thing answers the problem, that is point 1 of the read, and it says which you would ship first. Points about how to build the requested solution come after it.
-2. **The reason against the rules.** When an instruction comes with a reason ("so we don't wait for …"), check that reason against these skills, the repo's instructions and the plan. If a rule already removes the reason, or the instruction breaks a rule, name the rule and the way that keeps it.
+2. **The reason against the rules.** When an instruction comes with a reason ("so we don't wait for …"), check that reason against these practices, the repo's instructions and the plan. If a rule already removes the reason, or the instruction breaks a rule, name the rule and the way that keeps it.
 3. **The requirement as the customer lives it.** Walk through it as the person using the product, not as the API:
    - Money: what is charged, when, and what stands between a slip of the hand and the charge.
    - Loss: what gets deleted, archived or expired, when exactly, with what warning, and whether it comes back.
@@ -170,4 +170,4 @@ For both product brief and implementation plan, their files are saved within the
 1. **Per-slice, at merge.** Every issue that changes what these docs describe carries a `## Docs` note and updates the doc **within the same slice**. The Reviewer enforces this first — an unmet `## Docs` note is a 🔴 Bad on the PR — and when you close the loop on a merge you confirm it was honoured. An unmet `## Docs` note is a merge blocker, not a follow-up.
 2. **Periodic drift scan.** These docs still rot at the edges (renames, quiet refactors, features that outgrew their description). Periodically — and whenever the user asks — re-scan the code against the doc and realign: verify identifiers, counts, and named surfaces still exist before trusting the prose.
 
-Keep it moving. When a design decision surfaces mid-review, ratify it and propagate it into `BRIEF.md`/`IMPLEMENTATION_PLAN.md` so workers and reviewers stay aligned.
+Keep it moving. When a design decision surfaces mid-review, ratify it and propagate it into `BRIEF.md` and the implementation plan so workers and reviewers stay aligned.

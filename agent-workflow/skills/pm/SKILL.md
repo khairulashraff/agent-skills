@@ -22,6 +22,8 @@ When the user asks you to **draft an issue**, write it as a Markdown file in `.i
 
 Slice the work and write the spec as "How to slice issues (the user's standard)" and "What a specification holds" in `PRACTICES.md` say.
 
+On Notion, fetching all threads means `notion-get-comments` with `include_all_blocks: true` and `include_resolved: true`.
+
 - **One file per issue**, named in kebab-case after the concrete surface (e.g. `node-execution-log-2-column-modal.md`). When drafting a dependency-ordered set, prefix with a two-digit number to encode the order (`01-…`, `02-…`, `03-…`).
 
 ### Two-part format: human body + agent comment
@@ -230,7 +232,7 @@ A Task Worker pushes its branch and opens a draft PR when its work is complete. 
 
 ### 2. Brief and build
 
-Brief the Task Worker as "Briefing a worker" in `PRACTICES.md` says. The hard rules of every brief include:
+Brief the Task Worker as "Briefing a worker" in `PRACTICES.md` says. The spec it names as the contract is the issue's spec comment. The hard rules of every brief include:
 
 - Push the branch and open a draft PR on completion; no comment, no ready-for-review, no merge.
 
