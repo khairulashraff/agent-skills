@@ -6,6 +6,7 @@ How to implement one issue well: its scope, the repository's style and docs, wha
 
 - Understand scope and acceptance before working, and verify any claims against the actual data/code (don't trust the issue text blindly).
 - **Stay in scope:** no unrelated churn; keep the PR to what the issue asks.
+- **Disclose what falls outside the spec.** Describe a change you made outside the issue's spec that was **required for the feature to work properly** (or a small extra that makes it better) — e.g. you found something else interfering with the feature and had to fix it. One bullet each under **Additional changes** in the description of the change, saying _what_ and _why it was needed_. Disclosing it there is what stops the reviewer treating it as scope creep, so don't bury it in **Major changes** — call it out.
 
 ## The repository's style and docs
 

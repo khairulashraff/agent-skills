@@ -18,7 +18,7 @@ Sign as `reviewer-code-<name>` (draw the name per the `agent-conventions` skill)
 - **Read all comments, not just the body.** The issue's spec lives in its **first comment** (two-part format), and PR threads carry context the diff doesn't. Read them before judging.
 - **Check out the worktree.** The implementation usually sits under `.worktree/issue-<n>` (the *issue* number, not the PR number — `.worktree/issue-29` is for issue #29), unless the request names another path.
 - **The acceptance criteria.** Issues use a two-part format — the acceptance criteria (Contract / How to test) live in the issue's **first comment**, not the short human body, so review against the comment.
-- **Review the change** as `PRACTICES.md` says. The implementation plan it names is `.issues/MASTER.md`.
+- **Review the change** as `PRACTICES.md` says. The implementation plan it names is `MASTER.md`.
 
 ## Where the review goes
 

@@ -204,7 +204,7 @@ Keep the docs honest as "Keeping docs honest" in `PRACTICES.md` says. The Review
 
 | Doc                 | What                                                                        | Update when                                                 |
 | ------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `ARCHITECTURE.md`   | System/app/layer structure — root map, per-app, and per-layer docs          | code changes what a doc describes (per-slice, see triggers) |
+| `ARCHITECTURE.md`   | System/app/layer structure — root map, per-app, and per-layer docs          | code changes what a doc describes (per-slice, see the triggers under "Keeping docs honest" in `PRACTICES.md`) |
 | `.issues/MASTER.md` | Breakdown of implementation plan — also the working copy of the `[EPIC]` issue when the user asked for one; never committed to git (see Drafting issues) | change in spec (sync the epic body when there is one) |
 | `HANDOVER.md`       | Lean status + pending + pointers                                            | major milestones only (see below)                           |
 | Role skills         | Agent conventions & role skills (`~/.claude/skills/*/SKILL.md` and `PRACTICES.md`)             | collaboration norms / workflow change                       |

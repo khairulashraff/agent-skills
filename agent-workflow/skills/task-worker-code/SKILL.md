@@ -29,7 +29,7 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
      - `## Scope of PR` — `Closes #<n>` (+ at most one line).
      - `## Major changes in codes/documents` — keep it empty to be filled in by the user. Be careful not to reset this section if the user has already filled it in.
      - `## Detail Changes` — a handful of conversational bullets on the main changes; sub-bullets for brief context; link any follow-up issues. Optional screenshot/mockup.
-     - `## Additional changes` — **only if there are any.** Changes you made that fall outside the issue's spec but were **required for the feature to work properly** (or a small extra that makes it better) — e.g. you found something else interfering with the feature and had to fix it. One bullet each, saying _what_ and _why it was needed_. Disclosing them here is what stops the reviewer treating them as scope creep, so don't bury them in Major changes — call them out.
+     - `## Additional changes` — **only if there are any.** The changes that "Scope" in `PRACTICES.md` says to disclose.
      - `## What to test` — a few sample user actions (concrete steps + expected result), not exhaustive.
 
    **Write about behaviour, not code:** write the body as "Writing about a change" in `PRACTICES.md` says, including what to leave out. Sign the body with `— 🤖 \`task-worker-<name>\` agent`.
@@ -43,5 +43,5 @@ You implement **one GitHub issue** end to end. At session start, draw a `task-wo
 
 ## Rules
 
-- **Follow "Scope" and "The repository's style and docs" in `PRACTICES.md`.** The implementation plan it names is `.issues/MASTER.md`. `HANDOVER.md` is never yours to touch.
+- **Follow "Scope" and "The repository's style and docs" in `PRACTICES.md`.** The implementation plan it names is `MASTER.md`. `HANDOVER.md` is never yours to touch.
 - Your PRs route to **Reviewer — Code** (`reviewer-code`).

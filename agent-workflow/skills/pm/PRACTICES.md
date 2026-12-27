@@ -75,7 +75,7 @@ PM read
 
 ## What a specification holds
 
-In a specification, drop sections that don't apply — keep **Contract** and **How to test** always; keep **Sources** whenever the issue was written from anything outside the code; add **Problem Statement** only for a defect, and **Docs** whenever the slice changes what a `BRIEF.md` / `ARCHITECTURE.md` / implementation plan describes, per the slicing rules.
+In a specification, drop sections that don't apply — keep **Contract** and **How to test** always; keep **Sources** whenever the issue was written from anything outside the code; add **Problem Statement** only for a defect, and **Docs** whenever the slice changes what a `BRIEF.md` / `ARCHITECTURE.md` / implementation plan describes, per "Keeping docs honest".
 
 ### Bullet shape — one fact per line
 
